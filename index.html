@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ashu ❤️</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(#ff9a9e, #fad0c4);
+  overflow-x: hidden;
+  color: white;
+}
+.slide {
+  display: none;
+  padding: 20px;
+}
+button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+}
+#heart {
+  font-size: 100px;
+  animation: pulse 1s infinite;
+  cursor: pointer;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+input {
+  padding: 10px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  text-align: center;
+}
+#balloons img {
+  width: 50px;
+  position: absolute;
+  top: 100%;
+  animation: floatUp 5s linear infinite;
+}
+@keyframes floatUp {
+  0% { top: 100%; }
+  100% { top: -10%; }
+}
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Heart Tap -->
+<div class="slide" id="slide1" style="display:block;">
+  <div id="heart">❤️</div>
+  <p>Tap the heart to start 💖</p>
+</div>
+
+<!-- Slide 2: Enter Name -->
+<div class="slide" id="slide2">
+  <p>Enter your name:</p>
+  <input type="text" id="nameInput" placeholder="Ashu">
+  <br>
+  <button onclick="submitName()">Submit</button>
+</div>
+
+<!-- Slide 3: Countdown -->
+<div class="slide" id="slide3">
+  <h1 id="greet"></h1>
+  <p>❤️ 14 Days Left for your Birthday 🎂✨</p>
+  <button onclick="nextSlide(4)">Click Here 🎈</button>
+</div>
+
+<!-- Slide 4: Balloons -->
+<div class="slide" id="slide4">
+  <h1>Happy Birthday Ashu! 🥰</h1>
+  <div id="balloons">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616406.png" style="left:30%;">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616407.png" style="left:60%;">
+  </div>
+</div>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+
+document.getElementById("heart").addEventListener("click", ()=>{
+  nextSlide(2);
+});
+
+function nextSlide(n){
+  slides.forEach(s=>s.style.display="none");
+  document.getElementById("slide"+n).style.display="block";
+}
+
+function submitName(){
+  const name = document.getElementById("nameInput").value || "Ashu";
+  document.getElementById("greet").innerText = `Hello ${name} ❤️`;
+  nextSlide(3);
+}
+</script>
+
+</body>
+</html>
